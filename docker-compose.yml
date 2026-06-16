@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  # Pehla container — Node.js app
+  app:
+    build: .                    # Dockerfile se image banao
+    ports:
+      - "3000:3000"             # EC2 port 3000 → container port 3000
+    depends_on:
+      - mongo                   # Pehle mongo start ho, tab app start ho
+    environment:
+      - NODE_ENV=production     # Environment variable
+
+  # Doosra container — MongoDB
+  mongo:
+    image: mongo:6              # Docker Hub se ready-made MongoDB image lo
+    ports:
+      - "27017:27017"           # MongoDB ka default port
+    volumes:
+      - mongo-data:/data/db     # Data persist karo — container band ho toh bhi data rahe
+
+# Volume define karo — data store karne ke liye
+volumes:
+  mongo-data:
+
